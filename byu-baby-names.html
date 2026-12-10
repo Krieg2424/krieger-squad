@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BYU / LDS Pickup Line Generator</title>
+    <style>
+        :root {
+            --byu-blue: #002e5d;
+            --bright-blue: #0062b8;
+            --fairway: #1f6f43;
+            --sand: #f4e4b5;
+            --cream: #f7f5ef;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--byu-blue);
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.75) 0 8px, transparent 9px),
+                linear-gradient(135deg, var(--cream), #e7f0df);
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 16px;
+            background: var(--byu-blue);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-weight: 700;
+            padding: 8px 12px;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            text-decoration: underline;
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 680px) minmax(0, 1fr);
+            align-items: center;
+            gap: clamp(16px, 2vw, 28px);
+            width: min(1120px, calc(100% - 32px));
+            margin: 48px auto;
+        }
+
+        .side-art {
+            margin: 0;
+            text-align: center;
+        }
+
+        .side-art img {
+            display: block;
+            width: 100%;
+            height: 190px;
+            border: 3px solid white;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 6px 16px rgba(0, 46, 93, 0.18);
+        }
+
+        .byu-logo-art img {
+            padding: 12px;
+            background: var(--byu-blue);
+            object-fit: contain;
+        }
+
+        .side-art.mutual-logo-art img {
+            height: auto;
+            max-height: 100px;
+            border: 0;
+            object-fit: contain;
+            box-shadow: none;
+        }
+
+        .card {
+            padding: 36px;
+            border: 4px solid var(--byu-blue);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 10px 10px 0 var(--sand);
+            text-align: center;
+        }
+
+        @media (max-width: 760px) {
+            main {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                margin: 28px auto;
+            }
+
+            .card {
+                grid-column: 1 / -1;
+                grid-row: 1;
+            }
+
+            .mutual-logo-art {
+                grid-column: 1;
+                grid-row: 2;
+            }
+
+            .byu-logo-art {
+                grid-column: 2;
+                grid-row: 2;
+            }
+
+            .side-art img {
+                height: 150px;
+            }
+
+            .card {
+                padding: 28px 20px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .side-art img {
+                height: 120px;
+            }
+
+        }
+
+        .flag {
+            display: inline-block;
+            color: white;
+            background: var(--byu-blue);
+            padding: 8px 18px;
+            margin-bottom: 12px;
+            font-family: Arial, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 8px 0 10px;
+            font-size: clamp(2.2rem, 8vw, 4.2rem);
+            line-height: 0.95;
+        }
+
+        .subtitle {
+            margin: 0 auto 28px;
+            max-width: 500px;
+            color: #4f5f70;
+            font-family: Arial, sans-serif;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        select,
+        button {
+            min-height: 48px;
+            border-radius: 8px;
+            font: 700 1rem Arial, sans-serif;
+        }
+
+        select {
+            padding: 0 38px 0 14px;
+            color: var(--byu-blue);
+            border: 2px solid var(--byu-blue);
+            background: white;
+        }
+
+        button {
+            border: 0;
+            padding: 0 20px;
+            color: white;
+            background: var(--fairway);
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #155936;
+        }
+
+        button:focus-visible,
+        select:focus-visible,
+        nav a:focus-visible {
+            outline: 3px solid #fbbf24;
+            outline-offset: 3px;
+        }
+
+        #pickupLine {
+            min-height: 120px;
+            display: grid;
+            place-content: center;
+            margin: 0;
+            padding: 18px;
+            border-top: 2px solid #d9e2eb;
+            border-bottom: 2px solid #d9e2eb;
+            color: var(--byu-blue);
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        #lineNote {
+            min-height: 24px;
+            margin: 18px 0 0;
+            color: #4f5f70;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <nav aria-label="Main navigation">
+        <a href="krieghome.html">Resume</a>
+        <a href="bombsquadgolf.html">The Bomb Squad</a>
+        <a href="byu-baby-names.html" aria-current="page">BYU Pickup Lines</a>
+    </nav>
+
+    <main>
+        <figure class="side-art mutual-logo-art">
+            <img src="assets/img/mutual-logo.png" alt="Mutual LDS dating app logo">
+        </figure>
+
+        <section class="card" aria-labelledby="page-title">
+            <span class="flag">Cougar-approved conversation starters</span>
+            <h1 id="page-title">BYU / LDS Pickup Lines</h1>
+            <p class="subtitle">Choose a theme and generate a lighthearted icebreaker for your next campus or ward event.</p>
+
+            <div class="controls">
+                <label for="lineTheme" hidden>Choose pickup line theme</label>
+                <select id="lineTheme">
+                    <option value="byu">BYU</option>
+                    <option value="lds">LDS</option>
+                    <option value="spanish">Spanish / Español</option>
+                    <option value="all">BYU + LDS</option>
+                </select>
+                <button id="generateButton" type="button">Generate a Line</button>
+            </div>
+
+            <p id="pickupLine" aria-live="polite">Ready for your opening line?</p>
+            <p id="lineNote"></p>
+        </section>
+
+        <figure class="side-art byu-logo-art">
+            <img src="assets/img/byu-athletics-logo.png" alt="BYU Athletics oval Y logo">
+        </figure>
+    </main>
+
+    <script>
+        const lines = {
+            byu: [
+                ["Are you the Y on the mountain? Because I've been looking up to you all semester.", "BYU campus"],
+                ["Are you an 8 a.m. class? Because I'd actually show up early just to see you.", "BYU student life"],
+                ["Are you Cosmo? Because my heart is doing backflips and I don't even need a trampoline.", "BYU mascot"],
+                ["Are we in the Marriott Center? Because you just dunked on every other thought in my head.", "BYU basketball"],
+                ["Are you a Cougar? Because my heart just went from purr to full roar.", "Cougar spirit"],
+                ["Is this the student section? Because my heart is chanting your name and it hasn't even learned the fight song.", "BYU game day"],
+                ["Are you a CougarTail? Because you've got me all twisted up.", "BYU Creamery"],
+                ["Are you my BYU syllabus? Because you have everything I'm looking for this semester.", "BYU campus"]
+            ],
+            lds: [
+                ["Are you a hymn? Because my heart keeps singing your chorus, and it doesn't even know the lyrics yet.", "Church music"],
+                ["Are you a scripture bookmark? Because I keep hoping I'll run into you again.", "Scripture-inspired"],
+                ["Are you the ward building Wi-Fi? Because I'm definitely feeling a connection.", "Ward life"],
+                ["Are you on FamilySearch? Because I think we just found a connection generations in the making.", "Family history"],
+                ["Are you the Sunday potluck rolls? Because you make every gathering better.", "Ward life"],
+                ["Are you the closing hymn? Because I don't want this conversation to end.", "Church music"],
+                ["Are you the temple grounds? Because every path here seems to lead to a peaceful conversation with you.", "Temple grounds"],
+                ["Are you a ward activity? Because I just found a reason to clear my calendar.", "Ward life"]
+            ],
+            spanish: [
+                ["¿Eres el Y de la montaña? Porque llevo todo el semestre mirando hacia ti.", "Campus de BYU"],
+                ["¿Eres una clase de las ocho de la mañana? Porque llegaría temprano solo para verte.", "Vida estudiantil"],
+                ["¿Eres Cosmo? Porque mi corazón está dando volteretas.", "Mascota de BYU"],
+                ["¿Estamos en el Marriott Center? Porque acabas de ganar en mi corazón.", "Baloncesto de BYU"],
+                ["¿Eres un himno? Porque mi corazón no deja de cantar tu nombre.", "Música de la Iglesia"],
+                ["¿Eres una marca en mis Escrituras? Porque espero volver a encontrarte.", "Inspirado en las Escrituras"],
+                ["¿Eres el Wi-Fi del edificio de la iglesia? Porque siento una gran conexión.", "Vida de barrio"],
+                ["¿Eres la cena de domingo? Porque haces que todo sea mejor.", "Vida de barrio"]
+            ]
+        };
+
+        const lineTheme = document.getElementById("lineTheme");
+        const pickupLine = document.getElementById("pickupLine");
+        const lineNote = document.getElementById("lineNote");
+        const generateButton = document.getElementById("generateButton");
+
+        function generateLine() {
+            const pool = lineTheme.value === "all"
+                ? lines.byu.concat(lines.lds)
+                : lines[lineTheme.value];
+            const index = Math.floor(Math.random() * pool.length);
+
+            pickupLine.textContent = pool[index][0];
+            lineNote.textContent = pool[index][1];
+        }
+
+        generateButton.addEventListener("click", generateLine);
+        lineTheme.addEventListener("change", generateLine);
+    </script>
+</body>
+</html>

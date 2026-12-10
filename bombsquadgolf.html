@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>The Bomb Squad</title>
+        <link rel="stylesheet" href="css/Fromscratch.css" />
+    </head>
+    <body>
+        <nav class="navbar" aria-label="Main navigation">
+            <div class="nav-shell">
+                <a class="brand" href="bombsquadgolf.html" aria-label="The Bomb Squad home">
+                    <span class="brand-mark">BS</span>
+                    <span>The Bomb Squad</span>
+                </a>
+                <ul class="navbar-nav">
+                    <li><a class="nav-link" href="krieghome.html">Resume</a></li>
+                    <li><a class="nav-link active" href="bombsquadgolf.html" aria-current="page">The Bomb Squad</a></li>
+                    <li><a class="nav-link" href="byu-baby-names.html">BYU Pickup Lines</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main>
+            <header class="hero">
+                <div class="hero-copy">
+                    <p class="eyebrow">Distance, data &amp; golf</p>
+                    <h1>The Bomb Squad</h1>
+                    <p class="intro">A closer look at the athletes who send it farther than the rest.</p>
+                    <a class="hero-anchor" href="#drive-off">Explore the Drive-Off <span aria-hidden="true">↓</span></a>
+                </div>
+                <figure class="driver-picture">
+                    <img src="assets/img/golf-swing.png" alt="Golfer demonstrating multiple stages of a golf swing" />
+                </figure>
+            </header>
+            <section class="longest-hitters" aria-label="Comparison of PGA Tour and professional long-drive hitters">
+                <div class="hitter-column">
+                    <h2>PGA Tour Longest Hitters</h2>
+                    <ol>
+                        <li data-player="Rory McIlroy" data-group="tour" data-yards="320.8">Rory McIlroy — 320.8 yd avg</li>
+                        <li data-player="Scottie Scheffler" data-group="tour" data-yards="312.5">Scottie Scheffler — 312.5 yd avg</li>
+                        <li data-player="Wyndham Clark" data-group="tour" data-yards="312.2">Wyndham Clark — 312.2 yd avg</li>
+                        <li data-player="Cam Davis" data-group="tour" data-yards="309.5">Cam Davis — 309.5 yd avg</li>
+                        <li data-player="Sepp Straka" data-group="tour" data-yards="304.9">Sepp Straka — 304.9 yd avg</li>
+                    </ol>
+                </div>
+                <div class="hitter-column">
+                    <h2>Professional Long-Drive Hitters</h2>
+                    <ol>
+                        <li data-player="Kyle Berkshire" data-group="longDrive" data-yards="445">Kyle Berkshire — 445 yd avg</li>
+                        <li data-player="Martin Borgmeier" data-group="longDrive" data-yards="430">Martin Borgmeier — 430 yd avg</li>
+                        <li data-player="Justin James" data-group="longDrive" data-yards="425">Justin James — 425 yd avg</li>
+                        <li data-player="Bryson DeChambeau" data-group="longDrive" data-yards="417">Bryson DeChambeau — 417 yd avg</li>
+                        <li data-player="Maurice Allen" data-group="longDrive" data-yards="420">Maurice Allen — 420 yd avg</li>
+                    </ol>
+                </div>
+            </section>
+            <section id="drive-off" class="drive-chart" aria-labelledby="drive-chart-title">
+                <h2 id="drive-chart-title">The Drive-Off</h2>
+                <p>Compare the driving-distance figures listed above.</p>
+                <div class="chart-controls">
+                    <label for="driveGroup">Hitter group</label>
+                    <select id="driveGroup">
+                        <option value="all">All hitters</option>
+                        <option value="tour">PGA Tour</option>
+                        <option value="longDrive">Long drive</option>
+                    </select>
+                    <label for="minDistance">Minimum distance: <output id="minDistanceValue">300</output> yd</label>
+                    <input id="minDistance" type="range" min="300" max="445" step="5" value="300" />
+                </div>
+                <div class="chart-legend" aria-label="Chart color key">
+                    <span><i class="legend-swatch tour"></i>PGA Tour</span>
+                    <span><i class="legend-swatch longDrive"></i>Long drive</span>
+                </div>
+                <div id="driveChart" class="chart-bars" role="list" aria-label="Driving distance bar chart"></div>
+                <p id="chartStatus" class="chart-status" aria-live="polite"></p>
+            </section>
+            <div class="video">
+                <iframe
+                    src="https://www.youtube.com/embed/UxqFdQjcCLM"
+                    title="YouTube video UxqFdQjcCLM"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </main>
+        <script>
+            const hitterDistances = Array.from(
+                document.querySelectorAll(".longest-hitters li[data-yards]"),
+                function (item) {
+                    return {
+                        name: item.dataset.player,
+                        group: item.dataset.group,
+                        yards: Number(item.dataset.yards)
+                    };
+                }
+            );
+
+            const groupSelect = document.getElementById("driveGroup");
+            const distanceSlider = document.getElementById("minDistance");
+            const distanceValue = document.getElementById("minDistanceValue");
+            const chart = document.getElementById("driveChart");
+            const chartStatus = document.getElementById("chartStatus");
+
+            function renderDriveChart() {
+                const selectedGroup = groupSelect.value;
+                const minimum = Number(distanceSlider.value);
+                const visibleHitters = hitterDistances
+                    .filter(function (hitter) {
+                        return (selectedGroup === "all" || hitter.group === selectedGroup) && hitter.yards >= minimum;
+                    })
+                    .sort(function (a, b) {
+                        return b.yards - a.yards;
+                    });
+
+                distanceValue.value = minimum;
+                distanceValue.textContent = minimum;
+                chart.replaceChildren();
+
+                visibleHitters.forEach(function (hitter) {
+                    const row = document.createElement("div");
+                    row.className = "chart-row";
+                    row.setAttribute("role", "listitem");
+
+                    const name = document.createElement("span");
+                    name.className = "chart-name";
+                    name.textContent = hitter.name;
+
+                    const track = document.createElement("div");
+                    track.className = "chart-track";
+                    track.setAttribute("aria-hidden", "true");
+
+                    const bar = document.createElement("div");
+                    bar.className = "chart-bar " + hitter.group;
+                    bar.style.width = (hitter.yards / 460 * 100) + "%";
+
+                    const value = document.createElement("span");
+                    value.className = "chart-value";
+                    value.textContent = hitter.yards + " yd";
+
+                    track.appendChild(bar);
+                    row.append(name, track, value);
+                    chart.appendChild(row);
+                });
+
+                chartStatus.textContent = visibleHitters.length
+                    ? visibleHitters.length + " hitter" + (visibleHitters.length === 1 ? "" : "s") + " shown"
+                    : "No hitters match these filters.";
+            }
+
+            groupSelect.addEventListener("change", renderDriveChart);
+            distanceSlider.addEventListener("input", renderDriveChart);
+            renderDriveChart();
+        </script>
+    </body>
+</html>
